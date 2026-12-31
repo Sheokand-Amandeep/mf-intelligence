@@ -1,0 +1,18 @@
+[Unit]
+Description=MF Intelligence IMFI API Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/mf-intelligence
+Environment=IMFI_HOST=127.0.0.1
+Environment=IMFI_PORT=8788
+Environment=IMFI_ALLOWED_ORIGINS=https://mf.amandeep.top
+ExecStart=/opt/mf-intelligence/.venv/bin/python /opt/mf-intelligence/server.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
